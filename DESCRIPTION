@@ -13,3 +13,5 @@ Suggests:
     knitr,
     rmarkdown
 VignetteBuilder: knitr
+URL: https://github.com/joaquin0307/cineargentino
+BugReports: https://github.com/joaquin0307/cineargentino/issues
