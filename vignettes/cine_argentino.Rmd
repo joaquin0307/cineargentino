@@ -1,8 +1,8 @@
 ---
-title: "cine_argentino"
+title: "El cine en Argentina"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{cine_argentino}
+  %\VignetteIndexEntry{El cine en Argentina}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -29,7 +29,9 @@ conjuntos de datos: `peliculas`, con las películas estrenadas en 2026, y
 Miramos las primeras filas de cada conjunto de datos para conocer su estructura.
 
 ```{r datos}
+head(peliculas)
 
+head(salas)
 ```
 
 # Cuota de mercado por origen
@@ -38,13 +40,13 @@ La función `cuota_origen()` calcula qué porcentaje de las entradas vendidas
 corresponde a cada origen (nacional, extranjera u otros):
 
 ```{r cuota-entradas}
-
+cuota_origen(peliculas)
 ```
 
 También podemos calcular la cuota según la recaudación en lugar de las entradas:
 
 ```{r cuota-recaudacion}
-
+cuota_origen(peliculas, variable = "recaudacion")
 ```
 
 # Las películas más vistas
@@ -53,13 +55,13 @@ La función `top_peliculas()` devuelve las películas con más entradas vendidas
 Estas son las 5 más vistas de 2026:
 
 ```{r top}
-
+top_peliculas(peliculas, n = 5)
 ```
 
 Y estas son las 3 películas nacionales más vistas:
 
 ```{r top-nacionales}
-
+top_peliculas(peliculas, n = 3, tipo_origen = "Nacional")
 ```
 
 # Evolución de los espectadores
@@ -68,6 +70,12 @@ Con el conjunto de datos `salas` podemos graficar con **ggplot2** cómo
 evolucionó la cantidad de espectadores por mes. En el gráfico de líneas se ve
 el hueco de los meses sin datos.
 
-```{r grafico}
-
+```{r grafico, fig.width = 7, fig.height = 4, warning = FALSE}
+ggplot2::ggplot(salas, ggplot2::aes(x = fecha, y = espectadores)) +
+  ggplot2::geom_line(color = "steelblue") +
+  ggplot2::labs(
+    title = "Espectadores de cine por mes",
+    x = "Fecha",
+    y = "Espectadores"
+  )
 ```
