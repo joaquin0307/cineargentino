@@ -1,2 +1,7 @@
 ^cineargentino\.Rproj$
 ^\.Rproj\.user$
+^data_raw$
+^README\.Rmd$
+^LICENSE\.md$
+^Instrucciones\.md$
+^\.github$
