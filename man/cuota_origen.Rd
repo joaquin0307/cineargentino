@@ -2,19 +2,27 @@
 % Please edit documentation in R/cuota_origen.R
 \name{cuota_origen}
 \alias{cuota_origen}
-\title{Cuota por origen}
+\title{Cuota de mercado por origen}
 \usage{
 cuota_origen(datos, variable = "entradas")
 }
 \arguments{
-\item{datos}{datos}
+\item{datos}{Un data frame con la estructura de \link{peliculas}. Tiene que tener
+la columna \code{origen} y la columna indicada en \code{variable}.}
 
-\item{variable}{variable}
+\item{variable}{Variable con la que se calcula la cuota: \code{"entradas"} (por
+defecto) o \code{"recaudacion"}.}
+}
+\value{
+Un data frame con las columnas \code{origen}, \code{total} y \code{cuota} (en
+porcentaje), ordenado de mayor a menor cuota.
 }
 \description{
-Calcula la cuota de mercado de cada origen.
+Calcula qué porcentaje de las entradas vendidas (o de la recaudación)
+corresponde a cada origen de las películas.
 }
 \examples{
 cuota_origen(peliculas)
+cuota_origen(peliculas, variable = "recaudacion")
 
 }
