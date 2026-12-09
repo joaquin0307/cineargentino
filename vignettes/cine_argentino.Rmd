@@ -1,0 +1,73 @@
+---
+title: "cine_argentino"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{cine_argentino}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(cineargentino)
+```
+
+# Introducción
+
+Este paquete reúne funciones para analizar el cine en Argentina. Incluye dos
+conjuntos de datos: `peliculas`, con las películas estrenadas en 2026, y
+`salas`, con la evolución mensual de las salas de cine y sus espectadores.
+
+# Los conjuntos de datos
+
+Miramos las primeras filas de cada conjunto de datos para conocer su estructura.
+
+```{r datos}
+
+```
+
+# Cuota de mercado por origen
+
+La función `cuota_origen()` calcula qué porcentaje de las entradas vendidas
+corresponde a cada origen (nacional, extranjera u otros):
+
+```{r cuota-entradas}
+
+```
+
+También podemos calcular la cuota según la recaudación en lugar de las entradas:
+
+```{r cuota-recaudacion}
+
+```
+
+# Las películas más vistas
+
+La función `top_peliculas()` devuelve las películas con más entradas vendidas.
+Estas son las 5 más vistas de 2026:
+
+```{r top}
+
+```
+
+Y estas son las 3 películas nacionales más vistas:
+
+```{r top-nacionales}
+
+```
+
+# Evolución de los espectadores
+
+Con el conjunto de datos `salas` podemos graficar con **ggplot2** cómo
+evolucionó la cantidad de espectadores por mes. En el gráfico de líneas se ve
+el hueco de los meses sin datos.
+
+```{r grafico}
+
+```
